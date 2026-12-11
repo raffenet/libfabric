@@ -858,6 +858,11 @@ Uses the SynapseAI API to support Habana Gaudi devices.
 \f[I]FI_HMEM_MUSA\f[R]
 Uses native MUSA runtime and driver interfaces to support Moore Threads
 GPU memory.
+.TP
+\f[I]FI_HMEM_OTHER\f[R]
+Identifies non\-system device memory not managed by a built\-in vendor
+HMEM library (for example, kernel dma\-buf exporters registered with
+FI_MR_DMABUF or custom runtimes using FI_SET_OPS_HMEM_OVERRIDE).
 .SS device
 Reserved 64 bits for device identifier if using non\-standard HMEM
 interface.
@@ -888,6 +893,9 @@ For FI_HMEM_ROCR, the device index for an AMD GPU.
 .TP
 \f[I]musa\f[R]
 For FI_HMEM_MUSA, the MUSA device ordinal.
+.TP
+\f[I]other\f[R]
+For FI_HMEM_OTHER, an application\- or device\-defined 64\-bit identifier.
 .SS hmem_data
 The hmem_data field is reserved for future use and must be null.
 .SS page_size

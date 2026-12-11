@@ -366,6 +366,18 @@ static inline int ofi_memcpy(uint64_t device, void *dest, const void *src,
 	return FI_SUCCESS;
 }
 
+static inline int ofi_hmem_no_copy(uint64_t device, void *dest, const void *src,
+				   size_t size)
+{
+	return -FI_ENOSYS;
+}
+
+static inline bool ofi_hmem_no_is_addr_valid(const void *addr, uint64_t *device,
+					     uint64_t *flags)
+{
+	return false;
+}
+
 static inline int ofi_no_create_async_copy_event(uint64_t device,
 		ofi_hmem_async_event_t *event)
 {

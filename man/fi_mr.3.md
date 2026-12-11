@@ -833,6 +833,11 @@ requested the FI_HMEM capability.
 : Uses native MUSA runtime and driver interfaces to support Moore Threads
   GPU memory.
 
+*FI_HMEM_OTHER*
+: Identifies non-system device memory not managed by a built-in vendor HMEM
+  library (for example, kernel dma-buf exporters registered with FI_MR_DMABUF
+  or custom runtimes using FI_SET_OPS_HMEM_OVERRIDE).
+
 ## device
 Reserved 64 bits for device identifier if using non-standard HMEM interface.
 This field is ignore unless the iface field is valid.  Otherwise, the device
@@ -859,6 +864,9 @@ field is determined by the value specified through iface.
 
 *musa*
 : For FI_HMEM_MUSA, the MUSA device ordinal.
+
+*other*
+: For FI_HMEM_OTHER, an application- or device-defined 64-bit identifier.
 
 ## hmem_data
 The hmem_data field is reserved for future use and must be null.

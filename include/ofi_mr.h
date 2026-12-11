@@ -417,7 +417,7 @@ struct ofi_mr_cache_params {
 extern struct ofi_mr_cache_params	cache_params;
 
 /* Update when a new iface is appended to enum fi_hmem_iface. */
-#define OFI_HMEM_MAX (FI_HMEM_MUSA + 1)
+#define OFI_HMEM_MAX (FI_HMEM_OTHER + 1)
 
 struct ofi_mr_cache {
 	struct util_domain		*domain;

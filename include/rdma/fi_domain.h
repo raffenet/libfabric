@@ -146,6 +146,7 @@ enum fi_hmem_iface {
 	FI_HMEM_NEURON,
 	FI_HMEM_SYNAPSEAI,
 	FI_HMEM_MUSA,
+	FI_HMEM_OTHER,
 };
 
 static inline int fi_hmem_ze_device(int driver_index, int device_index)
@@ -186,6 +187,7 @@ struct fi_mr_attr {
 		int		synapseai;
 		int		rocr;
 		int		musa;
+		uint64_t	other;
 	} device;
 	void			*hmem_data;
 	size_t			page_size;
